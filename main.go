@@ -15,15 +15,20 @@ var (
 	characterCountF = flag.Bool("m", false, "Print number of characters")
 )
 
+func main() {
+	flag.Parse()
+	args := flag.Args()
+	filename := args[0]
+	ProcessFile(filename)
+}
+
 func ProcessFile(fileName string) {
 	data, err := os.ReadFile(fileName)
 	if err != nil {
 		fmt.Println("Error reading file: ", err)
 		os.Exit(1)
 	}
-	// TODO: Refactor
 	handleFlag(data, fileName)
-
 }
 
 func handleFlag(data []byte, filename string) {
@@ -34,8 +39,8 @@ func handleFlag(data []byte, filename string) {
 	} else if *wordCountF {
 		fmt.Printf("%d %s\n", GetWordCount(data), filename)
 	} else if *characterCountF {
-		fmt.Printf("%d %s\n", GetCharacterCount(data), filename)
-
+	} else {
+		fmt.Printf("%d %d %d %s\n", GetLineCount(data), GetWordCount(data), GetByteCount(data), filename)
 	}
 }
 
@@ -74,15 +79,4 @@ func GetLineCount(data []byte) (count int) {
 		count++
 	}
 	return
-}
-
-func main() {
-	flag.Parse()
-	args := flag.Args()
-	if len(args) == 0 {
-		fmt.Println("Usage: prog [flag] <filename>")
-		os.Exit(1)
-	}
-	filename := args[0]
-	ProcessFile(filename)
 }
