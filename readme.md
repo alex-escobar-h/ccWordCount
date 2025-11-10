@@ -2,6 +2,8 @@
 
 A simple Unix `wc` (word count) clone built in Go.
 
+This project is based on the [Write Your Own wc Tool](https://codingchallenges.fyi/challenges/challenge-wc) coding challenge by John Crickett.
+
 ## Features
 
 - Count bytes, lines, words, and characters in text files
