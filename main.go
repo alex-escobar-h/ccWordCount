@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"unicode/utf8"
 )
@@ -18,17 +19,31 @@ var (
 func main() {
 	flag.Parse()
 	args := flag.Args()
-	filename := args[0]
-	ProcessFile(filename)
-}
 
-func ProcessFile(fileName string) {
-	data, err := os.ReadFile(fileName)
-	if err != nil {
-		fmt.Println("Error reading file: ", err)
-		os.Exit(1)
+	var data []byte
+	var err error
+	var filename string
+
+	if len(args) == 0 {
+		// Read from stdin
+		data, err = io.ReadAll(os.Stdin)
+		if err != nil {
+			fmt.Println("Error reading stdin:", err)
+			os.Exit(1)
+		}
+		filename = "" // omit filename in output
+	} else {
+		// Read from file
+		filename = args[0]
+		data, err = os.ReadFile(filename)
+		if err != nil {
+			fmt.Println("Error reading file:", err)
+			os.Exit(1)
+		}
 	}
-	handleFlag(data, fileName)
+
+	handleFlag(data, filename)
+
 }
 
 func handleFlag(data []byte, filename string) {
